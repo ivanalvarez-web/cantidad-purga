@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora de Purgado</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Purgado Piezómetros</h1>
+            <p>Cálculo de volumen a purgar</p>
+        </header>
+
+        <div class="glass-card">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="val-a">Profundidad Total (m)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="val-a" step="0.01" inputmode="decimal" placeholder="0.00">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label for="val-b">Prof. Agua (m)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="val-b" step="0.01" inputmode="decimal" placeholder="0.00">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="val-e">Brocal (m) <span class="badge">Opcional</span></label>
+                        <div class="input-wrapper">
+                            <input type="number" id="val-e" step="0.01" inputmode="decimal" placeholder="0.00">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="output-group auto-calc">
+                    <div class="output-header">
+                        <label>Altura Columna Agua (m)</label>
+                        <span class="auto-badge">Automático</span>
+                    </div>
+                    <div class="output-value" id="out-c">--</div>
+                </div>
+
+                <div class="input-group mt-large">
+                    <label for="val-d">Diámetro Tubería (m)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="val-d" step="0.001" inputmode="decimal" placeholder="Ej. 0.1">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="result-box intermediate">
+                    <span class="result-label">Volumen Columna (1x)</span>
+                    <div class="result-value"><span id="out-v">0.00</span> <span class="unit">L</span></div>
+                </div>
+                <div class="result-box final">
+                    <span class="result-label">Cantidad a Purgar (3x)</span>
+                    <div class="result-value glow"><span id="out-p">0.00</span> <span class="unit">L</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
